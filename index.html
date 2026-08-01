@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NüHä - NASMUS SAKIB</title>
+    <style>
+        /* ============ CSS Variables & Reset ============ */
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --surface-2: #1a1a26;
+            --primary: #c9a44b;
+            --primary-glow: #c9a44b66;
+            --gold-light: #e2c97e;
+            --text: #e8e6e1;
+            --text-muted: #9d9a93;
+            --border: #2a2a35;
+            --danger: #e0556a;
+            --radius: 20px;
+            --radius-sm: 12px;
+            --transition: 0.35s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            --shadow-lg: 0 25px 60px rgba(0, 0, 0, 0.5);
+            --shadow-gold: 0 8px 40px rgba(201, 164, 75, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-image:
+                radial-gradient(ellipse at 50% 0%, rgba(201, 164, 75, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(226, 201, 126, 0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 80%, rgba(201, 164, 75, 0.05) 0%, transparent 50%);
+            background-attachment: fixed;
+            line-height: 1.6;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        /* ============ Main Container ============ */
+        .container {
+            width: 100%;
+            max-width: 520px;
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 40px 28px 32px;
+            box-shadow: var(--shadow-lg), var(--shadow-gold);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(201, 164, 75, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .container::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 130px;
+            height: 130px;
+            background: radial-gradient(circle, rgba(201, 164, 75, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* ============ Brand Header ============ */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-logo {
+            display: inline-block;
+            position: relative;
+        }
+
+        .brand-name {
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #e2c97e 0%, #c9a44b 30%, #f0d78c 50%, #c9a44b 70%, #a07828 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease-in-out infinite;
+            position: relative;
+            display: inline-block;
+            filter: drop-shadow(0 4px 15px rgba(201, 164, 75, 0.5));
+            cursor: default;
+            transition: var(--transition);
+        }
+
+        .brand-name:hover {
+            filter: drop-shadow(0 6px 25px rgba(201, 164, 75, 0.75));
+            transform: scale(1.03);
+        }
+
+        .brand-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #e2c97e;
+            border-radius: 50%;
+            margin: 0 4px;
+            animation: pulse-dot 1.5s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(226, 201, 126, 0.8);
+            vertical-align: middle;
+            position: relative;
+            top: -10px;
+        }
+
+        .brand-dot:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .brand-tagline {
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 300;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            margin: 10px auto 0;
+            border-radius: 5px;
+        }
+
+        /* ============ Profile Section ============ */
+        .profile-section {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 28px;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--surface-2) 0%, #1e1e2e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            border: 3px solid var(--border);
+            box-shadow: 0 0 0 5px var(--surface), 0 0 35px rgba(201, 164, 75, 0.2);
+            transition: var(--transition);
+            cursor: default;
+            user-select: none;
+        }
+
+        .avatar:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 5px var(--surface), 0 0 50px rgba(201, 164, 75, 0.4);
+            transform: scale(1.04);
+        }
+
+        .online-dot {
+            position: absolute;
+            bottom: 6px;
+            right: 6px;
+            width: 16px;
+            height: 16px;
+            background: #4ade80;
+            border-radius: 50%;
+            border: 3px solid var(--surface);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        .full-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #fff;
+            margin-bottom: 2px;
+        }
+
+        .nickname {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ============ Info Cards ============ */
+        .info-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-card {
+            background: var(--surface-2);
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .info-card:hover,
+        .info-card:active {
+            border-color: var(--primary);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(201, 164, 75, 0.1);
+            transform: translateY(-2px);
+            background: #1e1e2c;
+        }
+
+        .info-card:active {
+            transform: scale(0.98);
+            transition: 0.1s ease;
+        }
+
+        .info-card .icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .icon-box.name-icon {
+            background: rgba(201, 164, 75, 0.15);
+            color: var(--primary);
+        }
+        .icon-box.phone-icon {
+            background: rgba(74, 222, 128, 0.12);
+            color: #4ade80;
+        }
+        .icon-box.email-icon {
+            background: rgba(224, 85, 106, 0.12);
+            color: #e0556a;
+        }
+
+        .info-card:hover .icon-box {
+            transform: scale(1.1);
+        }
+
+        .info-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .info-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #fff;
+            word-break: break-all;
+            transition: var(--transition);
+        }
+
+        .info-card:hover .info-value {
+            color: var(--gold-light);
+        }
+
+        .copy-hint {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .info-card:hover .copy-hint {
+            opacity: 0.8;
+        }
+
+        /* ============ Action Buttons ============ */
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 24px;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 13px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-call {
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            color: #000;
+            box-shadow: 0 6px 25px rgba(74, 222, 128, 0.3);
+        }
+        .btn-call:hover {
+            box-shadow: 0 10px 35px rgba(74, 222, 128, 0.5);
+            transform: translateY(-3px);
+        }
+        .btn-call:active {
+            transform: scale(0.95);
+            transition: 0.1s ease;
+        }
+
+        .btn-email {
+            background: linear-gradient(135deg, #e0556a, #c0392b);
+            color: #fff;
+            box-shadow: 0 6px 25px rgba(224, 85, 106, 0.3);
+        }
+        .btn-email:hover {
+            box-shadow: 0 10px 35px rgba(224, 85, 106, 0.5);
+            transform: translateY(-3px);
+        }
+        .btn-email:active {
+            transform: scale(0.95);
+            transition: 0.1s ease;
+        }
+
+        .btn-save {
+            background: var(--surface-2);
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+            box-shadow: 0 6px 25px rgba(201, 164, 75, 0.15);
+        }
+        .btn-save:hover {
+            background: rgba(201, 164, 75, 0.1);
+            box-shadow: 0 10px 35px rgba(201, 164, 75, 0.3);
+            transform: translateY(-3px);
+        }
+        .btn-save:active {
+            transform: scale(0.95);
+            transition: 0.1s ease;
+        }
+
+        /* ============ Toast Notification ============ */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background: #1e1e2c;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            z-index: 999;
+            border: 1px solid var(--primary);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5), 0 0 30px rgba(201, 164, 75, 0.25);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success {
+            border-color: #4ade80;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5), 0 0 30px rgba(74, 222, 128, 0.25);
+        }
+
+        /* ============ Footer ============ */
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            opacity: 0.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============ Animations ============ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            25% {
+                background-position: 100% 0%;
+            }
+            50% {
+                background-position: 100% 100%;
+            }
+            75% {
+                background-position: 0% 100%;
+            }
+        }
+
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(226, 201, 126, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 12px rgba(226, 201, 126, 0);
+            }
+        }
+
+        /* ============ Responsive - Tablets ============ */
+        @media (max-width: 768px) {
+            .container {
+                max-width: 460px;
+                padding: 34px 22px 28px;
+                border-radius: 18px;
+            }
+            .brand-name {
+                font-size: 2.6rem;
+            }
+            .full-name {
+                font-size: 1.35rem;
+            }
+            .avatar {
+                width: 78px;
+                height: 78px;
+                font-size: 2.2rem;
+            }
+            .info-card {
+                padding: 14px 16px;
+                gap: 10px;
+            }
+            .info-card .icon-box {
+                width: 38px;
+                height: 38px;
+                font-size: 1.1rem;
+            }
+            .info-value {
+                font-size: 0.85rem;
+            }
+            .btn {
+                padding: 12px 14px;
+                font-size: 0.78rem;
+            }
+        }
+
+        /* ============ Responsive - Mobile Phones ============ */
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+            .container {
+                max-width: 100%;
+                padding: 28px 16px 24px;
+                border-radius: 16px;
+            }
+            .brand-name {
+                font-size: 2.2rem;
+                letter-spacing: 1px;
+            }
+            .brand-dot {
+                width: 5px;
+                height: 5px;
+                margin: 0 2px;
+                top: -6px;
+            }
+            .brand-tagline {
+                font-size: 0.7rem;
+                letter-spacing: 3px;
+            }
+            .full-name {
+                font-size: 1.2rem;
+            }
+            .nickname {
+                font-size: 0.75rem;
+                letter-spacing: 1.5px;
+            }
+            .avatar {
+                width: 68px;
+                height: 68px;
+                font-size: 1.9rem;
+                border-width: 2px;
+                box-shadow: 0 0 0 4px var(--surface), 0 0 25px rgba(201, 164, 75, 0.18);
+            }
+            .online-dot {
+                width: 13px;
+                height: 13px;
+                bottom: 4px;
+                right: 4px;
+                border-width: 2px;
+            }
+            .info-card {
+                padding: 12px 14px;
+                gap: 10px;
+                border-radius: 10px;
+            }
+            .info-card .icon-box {
+                width: 34px;
+                height: 34px;
+                font-size: 1rem;
+                border-radius: 50%;
+            }
+            .info-value {
+                font-size: 0.8rem;
+            }
+            .info-label {
+                font-size: 0.65rem;
+                letter-spacing: 1.5px;
+            }
+            .btn {
+                padding: 11px 10px;
+                font-size: 0.72rem;
+                letter-spacing: 0.5px;
+                border-radius: 40px;
+                gap: 4px;
+            }
+            .actions {
+                gap: 7px;
+                margin-top: 18px;
+            }
+            .copy-hint {
+                display: none;
+            }
+            .toast {
+                bottom: 20px;
+                padding: 12px 22px;
+                font-size: 0.75rem;
+                border-radius: 40px;
+            }
+            .footer {
+                font-size: 0.65rem;
+                letter-spacing: 1px;
+            }
+        }
+
+        /* ============ Extra Small Phones ============ */
+        @media (max-width: 360px) {
+            .container {
+                padding: 22px 10px 20px;
+                border-radius: 14px;
+            }
+            .brand-name {
+                font-size: 1.8rem;
+            }
+            .full-name {
+                font-size: 1.05rem;
+            }
+            .info-card {
+                padding: 10px 12px;
+                gap: 8px;
+            }
+            .info-card .icon-box {
+                width: 30px;
+                height: 30px;
+                font-size: 0.85rem;
+            }
+            .info-value {
+                font-size: 0.73rem;
+            }
+            .btn {
+                padding: 10px 8px;
+                font-size: 0.68rem;
+            }
+            .avatar {
+                width: 56px;
+                height: 56px;
+                font-size: 1.5rem;
+            }
+        }
+
+        /* ============ Reduced Motion ============ */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="container" role="main" aria-label="NüHä Profile Card">
+
+        <!-- Brand Header -->
+        <header class="brand-header">
+            <div class="brand-logo">
+                <span class="brand-name">NüHä</span>
+                <span class="brand-dot" aria-hidden="true"></span>
+            </div>
+            <p class="brand-tagline">Premium Contact</p>
+            <div class="divider" aria-hidden="true"></div>
+        </header>
+
+        <!-- Profile Section -->
+        <section class="profile-section" aria-label="Profile">
+            <div class="avatar-wrapper">
+                <div class="avatar" aria-label="Profile avatar">NS</div>
+                <span class="online-dot" aria-label="Online status" title="Available"></span>
+            </div>
+            <h2 class="full-name">NASMUS SAKIB</h2>
+            <p class="nickname">@ nayem</p>
+        </section>
+
+        <!-- Info Cards -->
+        <div class="info-cards" aria-label="Contact information">
+
+            <!-- Name Card -->
+            <div class="info-card" data-copy="NASMUS SAKIB (nayem)" role="button" tabindex="0" aria-label="Copy full name">
+                <div class="icon-box name-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <div class="info-content">
+                    <p class="info-label">Full Name</p>
+                    <p class="info-value">NASMUS SAKIB (nayem)</p>
+                </div>
+                <span class="copy-hint">📋 copy</span>
+            </div>
+
+            <!-- Phone Card -->
+            <div class="info-card" data-copy="01896139426" role="button" tabindex="0" aria-label="Copy phone number">
+                <div class="icon-box phone-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div class="info-content">
+                    <p class="info-label">Phone Number</p>
+                    <p class="info-value">01896139426</p>
+                </div>
+                <span class="copy-hint">📋 copy</span>
+            </div>
+
+            <!-- Email Card -->
+            <div class="info-card" data-copy="nasmussn@gmail.com" role="button" tabindex="0" aria-label="Copy email address">
+                <div class="icon-box email-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </div>
+                <div class="info-content">
+                    <p class="info-label">Email Address</p>
+                    <p class="info-value">nasmussn@gmail.com</p>
+                </div>
+                <span class="copy-hint">📋 copy</span>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+            <a href="tel:01896139426" class="btn btn-call" aria-label="Call now">
+                📞 Call
+            </a>
+            <a href="mailto:nasmussn@gmail.com" class="btn btn-email" aria-label="Send email">
+                ✉️ Email
+            </a>
+            <button class="btn btn-save" id="saveContactBtn" aria-label="Save contact to device">
+                💾 Save
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        &copy; <span id="currentYear"></span> NüHä &mdash; All rights reserved.
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+        (function() {
+            // ============ DOM Elements ============
+            const toast = document.getElementById('toast');
+            const saveBtn = document.getElementById('saveContactBtn');
+            const infoCards = document.querySelectorAll('.info-card[data-copy]');
+            const yearSpan = document.getElementById('currentYear');
+
+            // Set current year
+            if (yearSpan) {
+                yearSpan.textContent = new Date().getFullYear();
+            }
+
+            // ============ Toast System ============
+            let toastTimer;
+
+            function showToast(message, type = 'default') {
+                if (toastTimer) clearTimeout(toastTimer);
+                toast.textContent = message;
+                toast.className = 'toast ' + type;
+                // Force reflow
+                void toast.offsetWidth;
+                toast.classList.add('show');
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2200);
+            }
+
+            // ============ Copy to Clipboard ============
+            async function copyToClipboard(text) {
+                try {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        await navigator.clipboard.writeText(text);
+                        return true;
+                    } else {
+                        // Fallback for older browsers
+                        const textarea = document.createElement('textarea');
+                        textarea.value = text;
+                        textarea.style.position = 'fixed';
+                        textarea.style.left = '-9999px';
+                        textarea.style.top = '-9999px';
+                        textarea.style.opacity = '0';
+                        document.body.appendChild(textarea);
+                        textarea.focus();
+                        textarea.select();
+                        const success = document.execCommand('copy');
+                        document.body.removeChild(textarea);
+                        return success;
+                    }
+                } catch (err) {
+                    console.warn('Copy failed:', err);
+                    return false;
+                }
+            }
+
+            // Attach click handlers to info cards
+            infoCards.forEach(card => {
+                card.addEventListener('click', async function(e) {
+                    const textToCopy = this.getAttribute('data-copy');
+                    if (!textToCopy) return;
+                    const success = await copyToClipboard(textToCopy);
+                    if (success) {
+                        // Brief visual feedback
+                        this.style.borderColor = '#4ade80';
+                        this.style.boxShadow = '0 0 25px rgba(74,222,128,0.35)';
+                        showToast('✅ Copied successfully!', 'success');
+                        setTimeout(() => {
+                            this.style.borderColor = '';
+                            this.style.boxShadow = '';
+                        }, 600);
+                    } else {
+                        showToast('⚠️ Failed to copy', 'default');
+                    }
+                });
+
+                // Keyboard accessibility
+                card.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+            });
+
+            // ============ Save Contact (vCard Download) ============
+            saveBtn.addEventListener('click', function() {
+                const vCardData = [
+                    'BEGIN:VCARD',
+                    'VERSION:3.0',
+                    'FN:NASMUS SAKIB (nayem)',
+                    'N:SAKIB;NASMUS;;;',
+                    'NICKNAME:nayem',
+                    'TEL;TYPE=CELL:01896139426',
+                    'EMAIL;TYPE=HOME:nasmussn@gmail.com',
+                    'ORG:NüHä',
+                    'NOTE:NüHä Premium Contact',
+                    'END:VCARD'
+                ].join('\n');
+
+                const blob = new Blob([vCardData], { type: 'text/vcard;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'NASMUS_SAKIB_nayem.vcf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+
+                showToast('💾 Contact saved!', 'success');
+            });
+
+            // ============ Handle orientation changes & resize ============
+            let resizeDebounce;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeDebounce);
+                resizeDebounce = setTimeout(() => {
+                    // Smooth adjustment - no action needed, just for potential future use
+                }, 250);
+            });
+
+            // ============ Log brand ============
+            console.log('%c NüHä %c Premium Contact Card ',
+                'background:#c9a44b;color:#000;font-weight:900;font-size:1.2rem;padding:6px 12px;border-radius:6px;',
+                'color:#e2c97e;font-weight:500;');
+            console.log('%c NASMUS SAKIB (nayem) %c | %c 01896139426 %c | %c nasmussn@gmail.com',
+                'color:#fff;', '', 'color:#4ade80;', '', 'color:#e0556a;');
+        })();
+    </script>
+</body>
+</html>
